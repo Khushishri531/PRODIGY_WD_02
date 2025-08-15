@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light theme stopwatch design system */
+
+@layer base {
+  :root {
+    /* Light theme - clean and minimal */
+    --background: 250 50% 98%;
+    --foreground: 230 20% 15%;
+    /* Card and surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 230 20% 15%;
+    --card-shadow: 220 25% 80%;
+    /* Primary accent - soft blue */
+    --primary: 210 90% 50%;
+    --primary-hover: 210 90% 45%;
+    --primary-foreground: 0 0% 100%;
+    /* Secondary controls */
+    --secondary: 220 20% 95%;
+    --secondary-hover: 220 20% 90%;
+    --secondary-foreground: 230 20% 25%;
+    /* Timer display */
+    --timer-bg: 0 0% 100%;
+    --timer-shadow: 220 25% 85%;
+    --timer-text: 230 30% 20%;
+    /* Lap section */
+    --lap-bg: 240 30% 97%;
+    --lap-border: 220 25% 88%;
+    /* Status colors */
+    --success: 140 70% 45%;
+    --warning: 45 100% 50%;
+    --danger: 0 75% 55%;
+    /* Interactive elements */
+    --border: 220 25% 88%;
+    --ring: 210 90% 50%;
+    --radius: 0.75rem;
+    /* Shadows and elevations */
+    --shadow-sm: 0 2px 8px hsl(var(--card-shadow) / 0.1);
+    --shadow-md: 0 4px 16px hsl(var(--card-shadow) / 0.15);
+    --shadow-lg: 0 8px 32px hsl(var(--card-shadow) / 0.2);
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+@layer components {
+  /* Stopwatch timer display */
+  .timer-display {
+    @apply font-mono text-6xl md:text-8xl font-light tracking-tight;
+    color: hsl(var(--timer-text));
+    text-shadow: 0 1px 2px hsl(var(--timer-shadow) / 0.1);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* FIX: force one-line display */
+    white-space: nowrap;
+  }
+  /* Make all children inline so milliseconds don’t drop */
+  .timer-display > * {
+    display: inline;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply px-8 py-4 rounded-xl font-medium transition-all duration-200;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .btn-primary:hover {
+    background: hsl(var(--primary-hover));
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200;
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .btn-secondary:hover {
+    background: hsl(var(--secondary-hover));
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  /* Timer card */
+  .timer-card {
+    @apply rounded-2xl p-8 md:p-12;
+    background: hsl(var(--timer-bg));
+    box-shadow: var(--shadow-lg);
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Lap times */
+  .lap-item {
+    @apply flex justify-between items-center p-4 rounded-lg;
+    background: hsl(var(--lap-bg));
+    border: 1px solid hsl(var(--lap-border));
+    animation: slideInUp 0.3s ease-out;
+  }
+
+  /* Animations */
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  /* Digit transitions */
+  .digit-transition {
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
